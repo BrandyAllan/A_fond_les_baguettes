@@ -12,12 +12,18 @@ corner_radius_bottom_left = 5
 [node name="Hud" type="CanvasLayer" unique_id=2100793666]
 script = ExtResource("1_qpvh6")
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1701530082]
+offset_left = 3.0
+offset_top = 2.0
+offset_right = 959.0
+offset_bottom = 721.0
+
 [node name="Etoiles" type="Label" parent="." unique_id=493678230]
 offset_left = 24.0
 offset_top = 16.0
 offset_right = 274.0
 offset_bottom = 66.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
 theme_override_font_sizes/font_size = 28
 text = "★★★★★"
 vertical_alignment = 1
@@ -27,7 +33,7 @@ offset_left = 275.0
 offset_top = 16.0
 offset_right = 685.0
 offset_bottom = 66.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
 theme_override_font_sizes/font_size = 24
 text = "	À fond les baguettes !"
 horizontal_alignment = 1
@@ -38,13 +44,14 @@ offset_left = 736.0
 offset_top = 16.0
 offset_right = 936.0
 offset_bottom = 66.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
 theme_override_font_sizes/font_size = 28
 text = "60 s"
 horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="Overlay" type="ColorRect" parent="." unique_id=1948398663]
+visible = false
 offset_right = 960.0
 offset_bottom = 720.0
 color = Color(0, 0, 0, 0.6509804)
@@ -71,5 +78,7 @@ vertical_alignment = 1
 
 [node name="Plat" type="Panel" parent="Overlay/Fenetre" unique_id=1106747376]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 100.0
+offset_top = 90.0
+offset_right = 360.0
+offset_bottom = 300.0
