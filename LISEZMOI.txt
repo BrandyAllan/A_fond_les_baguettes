@@ -1,0 +1,34 @@
+MINI-JEU — GENRE CLICKER — PROJET DE DÉPART (GRAY-BOX)
+Design et programmation · ITUniversity · Godot 4.7
+
+OUVRIR LE PROJET
+1. Décompressez ce dossier dans Documents\Godot_projets.
+2. Godot > Importer > choisissez project.godot.
+3. Ouvrez scenes/main.tscn, puis F5 : le jeu est déjà jouable.
+
+RÈGLES DE DÉPART
+Clic gauche sur une cible : +1 point.
+Cible disparue sans clic, ou piège cliqué : une vie en moins.
+Les cibles rétrécissent pendant leur vie.
+Partie : 60 secondes ou 3 vies. Entrée pour rejouer.
+
+LES TROIS ÉLÉMENTS
+- Joueur : Le curseur de la souris
+- Obstacle et bonus : La cible (cible.tscn) et le piège (piege.tscn)
+Tous sont des rectangles gris : c'est voulu. Les graphismes arrivent en séance 7.
+
+ORGANISATION DU CODE
+- scripts/main.gd : commun aux quatre genres. Score, vies, temps, fin de partie.
+  Réglages : duree_partie, vies_depart (nœud Main, Inspecteur).
+  Fonctions retour_succes() et retour_echec() : vides, pour vos retours au joueur en séance 7.
+- scripts/regles.gd : les règles du genre Clicker. C'est le fichier à adapter à votre GDD.
+- Les autres scripts : le comportement de chaque élément.
+
+RÉGLAGES DU GENRE (nœud Regles, Inspecteur)
+- part_pieges : part des pièges parmi les objets
+- delai_depart, delai_min : rythme des apparitions
+- vie_depart, vie_min : durée de vie d'une cible
+
+SÉANCE 6 — VOTRE TRAVAIL
+Adapter ce projet aux règles de votre GDD, en restant en formes grises.
+Jalon de fin de séance : une partie complète, jouable du début à la fin, sans aucune image.

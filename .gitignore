@@ -1,0 +1,10 @@
+# Cache Godot
+.godot/
+
+# Fichiers temporaires
+*.tmp
+*~
+
+# Exports
+/builds/
+/exports/

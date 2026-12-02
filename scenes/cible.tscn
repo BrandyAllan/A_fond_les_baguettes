@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cible.gd" id="1_vltkr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2cxtx"]
+size = Vector2(80, 80)
+
+[node name="Cible" type="Area2D" unique_id=115983803]
+script = ExtResource("1_vltkr")
+
+[node name="Visuel" type="ColorRect" parent="." unique_id=1843188971]
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+color = Color(0.98039216, 0.98039216, 0.98039216, 1)
+
+[node name="Lettre" type="Label" parent="Visuel" unique_id=1961349669]
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 40
+theme_override_colors/font_color = Color(0.23529412, 0.23529412, 0.23529412, 1)
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=811449863]
+shape = SubResource("RectangleShape2D_2cxtx")

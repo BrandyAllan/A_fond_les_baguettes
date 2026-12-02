@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cible.gd" id="1_1vr2y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ir7xw"]
+size = Vector2(80, 80)
+
+[node name="Piege" type="Area2D" unique_id=913700220]
+script = ExtResource("1_1vr2y")
+
+[node name="Visuel" type="ColorRect" parent="." unique_id=1000858130]
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+color = Color(0.43137255, 0.43137255, 0.43137255, 1)
+
+[node name="Lettre" type="Label" parent="Visuel" unique_id=1051770072]
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 40
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "X"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=2090652351]
+shape = SubResource("RectangleShape2D_ir7xw")
