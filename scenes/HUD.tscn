@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://d1tij5bw0xovm"]
+
+[ext_resource type="Script" uid="uid://cfe738la48jo8" path="res://scenes/hud.gd" id="1_qpvh6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ij1kh"]
+bg_color = Color(0.93333334, 0.93333334, 0.93333334, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="Hud" type="CanvasLayer" unique_id=2100793666]
+script = ExtResource("1_qpvh6")
+
+[node name="Etoiles" type="Label" parent="." unique_id=493678230]
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 274.0
+offset_bottom = 66.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 28
+text = "★★★★★"
+vertical_alignment = 1
+
+[node name="Titre" type="Label" parent="." unique_id=463956552]
+offset_left = 275.0
+offset_top = 16.0
+offset_right = 685.0
+offset_bottom = 66.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "	À fond les baguettes !"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Temps" type="Label" parent="." unique_id=1425057450]
+offset_left = 736.0
+offset_top = 16.0
+offset_right = 936.0
+offset_bottom = 66.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 28
+text = "60 s"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Overlay" type="ColorRect" parent="." unique_id=1948398663]
+offset_right = 960.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 0.6509804)
+
+[node name="Fenetre" type="Panel" parent="Overlay" unique_id=1414948350]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 100.0
+offset_right = 710.0
+offset_bottom = 620.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ij1kh")
+
+[node name="Titre" type="Label" parent="Overlay/Fenetre" unique_id=1133017792]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 440.0
+offset_bottom = 75.0
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+theme_override_font_sizes/font_size = 26
+text = "Miam Miam !"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Plat" type="Panel" parent="Overlay/Fenetre" unique_id=1106747376]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0

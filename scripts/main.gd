@@ -1,69 +1,91 @@
 extends Node2D
-# MAIN — commun aux quatre genres.
-# Il tient le score, les vies, le temps et la fin de partie.
-# Les règles propres à votre genre sont dans regles.gd.
 
-## Durée d'une partie, en secondes.
-@export var duree_partie := 60.0
-## Nombre de vies au départ.
-@export var vies_depart := 3
+const DUREE := 60.0
+const MAX_ETOILES := 5
+const BONUS := "Sésame"
 
-var score := 0
-var vies := 0
+var recette: Array[String] = [
+	"Riz", "Bœuf", "Œuf", "Carotte", "Épinards", "Champignon"
+]
+var ingredients_trouves: Array[String] = []
+var erreurs: Array[String] = []
+var etoiles := MAX_ETOILES
+var bonus_collecte := false
+var partie_terminee := false
+var hud: CanvasLayer
+var recette_ui: CanvasLayer
 
+@onready var chrono: Timer = $Chrono
+@onready var regles = $Regles
 
 func _ready():
-	vies = vies_depart
-	$Chrono.timeout.connect(fin_partie)
-	$Chrono.start(duree_partie)
-	maj_hud()
-
+	var chemin := "res://scenes/hud.tscn"
+	if not ResourceLoader.exists(chemin) or not ResourceLoader.exists("res://scenes/recette_ui.tscn") :
+		push_warning("HUD absent : fusionner la branche interface avant de jouer.")
+		return
+	var scene = load(chemin)
+	hud = scene.instantiate()
+	add_child(hud)
+	recette_ui = load("res://scenes/recette_ui.tscn").instantiate()
+	add_child(recette_ui)
+	hud.layer = 3
+	recette_ui.layer = 2
+	hud.connect("rejouer_demande", rejouer)
+	recette_ui.call("afficher_recette", recette, ingredients_trouves, BONUS, bonus_collecte)
+	hud.call("afficher_etoiles", etoiles)
+	hud.call("afficher_temps", int(DUREE))
+	chrono.timeout.connect(fin_partie)
+	chrono.start(DUREE)
+	regles.demarrer()
 
 func _process(_delta):
-	$HUD/Temps.text = str(ceili($Chrono.time_left))
-	# Partie finie : Entrée pour rejouer.
-	if get_tree().paused:
-		if Input.is_action_just_pressed("ui_accept"):
-			get_tree().paused = false
-			get_tree().reload_current_scene()
+	if not is_instance_valid(hud):
+		return
+	if not partie_terminee:
+		hud.call("afficher_temps", ceili(chrono.time_left))
+	elif Input.is_action_just_pressed("ui_accept"):
+		rejouer()
 
-
-# Appelée par regles.gd quand le joueur réussit.
-func gagner(points, pos):
-	score += points
-	maj_hud()
-	retour_succes(pos)
-
-
-# Appelée par regles.gd quand le joueur échoue.
-func perdre_vie(pos):
-	vies -= 1
-	maj_hud()
-	retour_echec(pos)
-	if vies <= 0:
+func collecter_ingredient(nom: String):
+	if partie_terminee or nom not in recette or nom in ingredients_trouves:
+		return
+	ingredients_trouves.append(nom)
+	recette_ui.call("afficher_recette", recette, ingredients_trouves, BONUS, bonus_collecte)
+	if ingredients_trouves.size() == recette.size():
 		fin_partie()
 
+func enregistrer_erreur(nom: String):
+	if partie_terminee:
+		return
+	erreurs.append(nom)
+	etoiles = maxi(0, etoiles - 1)
+	recette_ui.call("ajouter_erreur", nom)
+	hud.call("afficher_etoiles", etoiles)
+	if etoiles == 0:
+		fin_partie()
+
+func activer_bonus():
+	if partie_terminee or bonus_collecte:
+		return
+	bonus_collecte = true
+	etoiles = MAX_ETOILES
+	hud.call("afficher_etoiles", etoiles)
+	recette_ui.call("afficher_recette", recette, ingredients_trouves, BONUS, bonus_collecte)
 
 func fin_partie():
-	if get_tree().paused:
+	if partie_terminee:
 		return
-	$HUD/Fin.text = "Partie terminée\nScore : " + str(score) + "\nEntrée pour rejouer"
-	$HUD/Fin.show()
-	get_tree().paused = true
+	partie_terminee = true
+	hud.call("afficher_temps", ceili(chrono.time_left))
+	chrono.stop()
+	regles.arreter()
+	var resultat := "incomplet"
+	if ingredients_trouves.size() == recette.size():
+		resultat = "reussi"
+	elif etoiles == 0 or ingredients_trouves.is_empty():
+		resultat = "rate"
+	hud.call("afficher_resultat", resultat, etoiles, ingredients_trouves.size(), recette.size())
 
-
-func maj_hud():
-	$HUD/Score.text = "Score : " + str(score)
-	$HUD/Vies.text = "Vies : " + str(vies)
-
-
-# ===== SÉANCE 7 — RETOURS AU JOUEUR =====
-# Ajoutez ici vos sons, Tweens, « +1 » et secousses (voir séance 4).
-# pos = position de l'événement à l'écran.
-
-func retour_succes(_pos):
-	pass
-
-
-func retour_echec(_pos):
-	pass
+func rejouer():
+	if partie_terminee:
+		get_tree().reload_current_scene()
